@@ -1,0 +1,158 @@
+#pixel-buddy-layer {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: auto;
+    bottom: auto;
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+    margin: 0;
+    padding: 0;
+    pointer-events: none;
+    z-index: 2990;
+    overflow: hidden;
+}
+
+#pixel-buddy-layer .pb-sprite {
+    position: absolute;
+    left: 0;
+    top: 0;
+    pointer-events: auto;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+    -webkit-tap-highlight-color: transparent;
+    cursor: grab;
+    will-change: transform;
+    filter: drop-shadow(0 2px 0 rgba(0, 0, 0, 0.25));
+}
+
+#pixel-buddy-layer.pb-through .pb-sprite {
+    pointer-events: none;
+}
+
+#pixel-buddy-layer .pb-sprite canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+    transform-origin: 50% 100%;
+}
+
+#pixel-buddy-layer .pb-bubble {
+    --pb-ink: #241b30;
+    position: absolute;
+    left: 0;
+    top: 0;
+    max-width: min(230px, 72vw);
+    padding: 5px 9px 6px;
+    background: #fffdf7;
+    color: var(--pb-ink);
+    font: 700 13px/1.3 var(--mainFontFamily, system-ui, sans-serif);
+    letter-spacing: 0.01em;
+    text-align: center;
+    overflow-wrap: anywhere;
+    box-shadow:
+        0 -2px 0 var(--pb-ink),
+        0 2px 0 var(--pb-ink),
+        -2px 0 0 var(--pb-ink),
+        2px 0 0 var(--pb-ink),
+        3px 4px 0 rgba(0, 0, 0, 0.3);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.15s steps(3), visibility 0s linear 0.15s;
+    will-change: transform;
+}
+
+#pixel-buddy-layer .pb-bubble.pb-show {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 0.12s steps(3);
+}
+
+#pixel-buddy-layer .pb-bubble::after {
+    content: "";
+    position: absolute;
+    left: calc(var(--tail, 50%) - 3px);
+    bottom: -8px;
+    width: 6px;
+    height: 6px;
+    background: #fffdf7;
+    box-shadow: 2px 0 0 var(--pb-ink), -2px 0 0 var(--pb-ink), 0 2px 0 var(--pb-ink);
+}
+
+#pixel-buddy-layer .pb-bubble.pb-below::after {
+    bottom: auto;
+    top: -8px;
+    box-shadow: 2px 0 0 var(--pb-ink), -2px 0 0 var(--pb-ink), 0 -2px 0 var(--pb-ink);
+}
+
+#pixel-buddy-layer .pb-dots {
+    display: inline-flex;
+    gap: 4px;
+    padding: 3px 2px;
+}
+
+#pixel-buddy-layer .pb-dots i {
+    width: 4px;
+    height: 4px;
+    background: var(--pb-ink);
+    animation: pb-dot 0.9s steps(2) infinite;
+}
+
+#pixel-buddy-layer .pb-dots i:nth-child(2) { animation-delay: 0.15s; }
+#pixel-buddy-layer .pb-dots i:nth-child(3) { animation-delay: 0.3s; }
+
+@keyframes pb-dot {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-3px); }
+}
+
+#pixel-buddy-layer .pb-px {
+    position: absolute;
+    width: var(--sz, 3px);
+    height: var(--sz, 3px);
+    animation: pb-fly 0.7s steps(7) forwards;
+}
+
+@keyframes pb-fly {
+    to {
+        transform: translate(var(--dx), var(--dy)) scale(0.3);
+        opacity: 0;
+    }
+}
+
+#pixel-buddy-layer .pb-z {
+    position: absolute;
+    color: #fffdf7;
+    font: 700 12px/1 ui-monospace, Menlo, Consolas, monospace;
+    text-shadow: 1px 1px 0 #241b30, -1px -1px 0 #241b30, 1px -1px 0 #241b30, -1px 1px 0 #241b30;
+    animation: pb-z 2.2s steps(11) forwards;
+}
+
+@keyframes pb-z {
+    to {
+        transform: translate(14px, -34px);
+        opacity: 0;
+    }
+}
+
+.pixel-buddy-settings input[type="range"] {
+    width: 100%;
+}
+
+.pixel-buddy-settings .pb-note {
+    display: block;
+    margin-top: 6px;
+    opacity: 0.7;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #pixel-buddy-layer .pb-px,
+    #pixel-buddy-layer .pb-z {
+        animation-duration: 0.01s;
+    }
+}
